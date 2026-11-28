@@ -5,3 +5,4 @@ goatcounter =film1111
 contact =
 google_verification = VHpX-VIasKkOKl8LitA0WK5m6FqiDNoCdHnZN7OWChE
 supabase_key =sb_publishable_98uBx9TQmmJ-amr56NLm6w_mmIjKSxe
+supabase_url =boruouutonzstsmhemza
