@@ -2,32 +2,32 @@
 
 ## Current architecture
 - TMDB remains the primary catalogue for titles, posters, metadata, ratings, cast, and daily static-site generation.
-- GitHub Pages serves static files only; it cannot host the Python/Flask API process.
-- EgyBest API credentials must remain server-side. Never expose API_URL, ACCESS_TOKEN, REFRESH_TOKEN, ID, or PASSWORD in browser JavaScript or public files.
+- GitHub Pages serves static files only; it cannot run a Python/Flask service.
+- EgyBest credentials must remain server-side. Never expose API_URL, ACCESS_TOKEN, REFRESH_TOKEN, ID, or PASSWORD in browser JavaScript or public files.
 
 ## Upstream reviewed
 Repository supplied by the site owner: https://github.com/AmineSoukara/EgyBest-API
-- Public Python/Flask project; repository default branch is `main`.
-- The README documents mandatory configuration: `API_URL`, `ACCESS_TOKEN`, `REFRESH_TOKEN`, `ID`, and `PASSWORD`.
-- Documented metadata/catalogue endpoints include `/search`, `/page`, `/pages`, `/info`, `/seasons`, `/episodes`, `/similar`, `/actors`, `/note`, `/trailer`, `/title`, `/thumbnail`, `/story`, `/rating_percent`, and `/quality`.
-- The README also documents `/dls` and `/table` for extracting download/stream-related data.
-- The upstream author explicitly says personal use only and says not to build a large project without permission; the repository declares GPL-3.0.
+- Default branch: `main`; language: Python; declared license: GPL-3.0.
+- The README states the API requires five values: `API_URL`, `ACCESS_TOKEN`, `REFRESH_TOKEN`, `ID`, and `PASSWORD`.
+- Documented endpoints include catalogue/search/details and series endpoints such as `/search`, `/page`, `/pages`, `/info`, `/seasons`, `/episodes`, `/similar`, `/actors`, `/note`, `/trailer`, `/title`, `/thumbnail`, `/story`, `/rating_percent`, and `/quality`.
+- The README also documents `/dls` and `/table` for download/stream-related extraction.
+- The README says personal use only and warns against building a large project without permission. The site owner reports having permission; that permission has not been independently verified in this repository.
 
-## Integration decision
-EgyBest is **not enabled** in Film 1111 yet. The public site is a project intended for broad visitor access, which appears to exceed the upstream author's stated personal-use restriction unless permission is obtained. Do not deploy or integrate this provider for the public site until the owner obtains explicit permission from the API author.
+## Important implementation finding
+The public repository root currently exposes README, LICENSE, .gitignore, and an `api/static` directory, but no visible Flask application entry point, dependency manifest, or deployment Procfile. The README requires a separately provided `API_URL` and credentials. Therefore this repository alone is not sufficient to deploy a fresh EgyBest API server.
 
-If permission is granted, the safe architecture is:
-1. Run the API on a compatible Python/Flask host (not GitHub Pages).
-2. Store every required credential as server-side environment secrets.
-3. Add a small authenticated server-side proxy for permitted metadata endpoints only.
-4. Validate inputs, restrict outbound URLs to expected EgyBest hosts, apply timeouts/rate limits/caching, and return normalized JSON.
-5. Keep TMDB as the fallback if EgyBest is unavailable.
-6. Do not proxy or publish copyrighted stream/download links unless the site operator has the necessary distribution rights.
+## Integration status
+EgyBest is **not live-connected yet**. No API base URL or credentials were supplied, and no live API request has been made. TMDB remains the active source and fallback.
 
-## Deployment constraints
-- GitHub Pages hosts static output only; it cannot run this Python/Flask service.
-- A Cloudflare Worker could only act as a proxy if it can securely call a separately deployed compatible API; it does not replace the Python/Flask service automatically.
-- No live API base URL or credentials were supplied, so no API request has been made and no provider integration can be tested yet.
+## Safe architecture once the API endpoint is available
+1. Keep the EgyBest service separate from GitHub Pages.
+2. Add a small server-side proxy on a compatible host; store all five upstream values as server-side secrets.
+3. Expose only permitted catalogue/metadata endpoints to the public frontend.
+4. Validate inputs, restrict outbound URLs to expected hosts, apply timeouts/rate limits/cache, and normalize responses.
+5. Keep TMDB as fallback when EgyBest is unavailable.
+6. Do not proxy or publish copyrighted stream/download links unless distribution rights are confirmed.
 
-## Next step
-Obtain written permission from the API author for use in a public website. Do not paste passwords, access tokens, or refresh tokens into chat or commit them to this repository.
+## Required to proceed with live integration
+- The API base URL (`API_URL`) from the provider.
+- Confirmation that the account/credentials are authorized for the intended public site.
+- Do not send passwords, access tokens, or refresh tokens in chat or commit them to Git. Add them only as server-side deployment secrets.
