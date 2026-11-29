@@ -365,7 +365,7 @@ def main():
         for p in (f'{HERE}/templates/{n}',f'{HERE}/{n}'):
             if os.path.exists(p): return p
         sys.exit(f'ERROR: {n} not found (put it in the templates folder or next to build.py).')
-    for n in ('style.css','tmdb.svg','search.js'): shutil.copy(asset(n),f'{OUT}/{n}')
+    for n in ('style.css','tmdb.svg','search.js','enhancements.css','enhancements.js'): shutil.copy(asset(n),f'{OUT}/{n}')
     open(OUT+'/style.css','a').write(EXTRA_CSS)
     open(OUT+'/.nojekyll','w').write('')
     ACC=False
@@ -400,7 +400,7 @@ def main():
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Film 1111">
-<link rel="stylesheet" href="{r}style.css">
+<link rel="stylesheet" href="{r}style.css">\n<link rel="stylesheet" href="{r}enhancements.css">
 {canon(path)}{extra}</head>
 <body>
 '''
@@ -420,7 +420,7 @@ def main():
 <div class="f-attr"><img src="{r}tmdb.svg" alt="TMDB" height="14"><p dir="ltr">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p><p>الموقع للاستعمال غير التجاري، بدون إعلانات ولا يحقق أي ربح.</p></div>
 <p class="closing"><a href="{r}privacy.html">سياسة الخصوصية</a> · <a href="{r}terms.html">شروط الاستخدام</a> · Film 1111 موقع مستقل غير تابع لأي قاعدة بيانات أخرى.</p>
 </div>
-{COUNTER}{ACCJS(r)}<script src="{r}search.js"></script>
+{COUNTER}{ACCJS(r)}<script src="{r}search.js"></script>\n<script defer src="{r}enhancements.js"></script>
 <script>FilmSearch("{r}");</script>
 </body></html>
 '''
