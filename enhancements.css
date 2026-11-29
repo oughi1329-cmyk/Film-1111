@@ -1,0 +1,28 @@
+/* Film 1111 — visual refresh layer */
+:root{--bg:#090b10;--panel:#121722;--panel2:#192231;--gold:#e9b84b;--gold2:#ffe09a;--hair:#273244;--r:16px}
+body{background:radial-gradient(900px 420px at 90% -8%,rgba(201,145,42,.14),transparent 62%),radial-gradient(700px 380px at -15% 25%,rgba(47,79,125,.12),transparent 60%),var(--bg)}
+.f-top{gap:14px 20px;padding:13px 0;border-bottom-color:rgba(233,184,75,.2);box-shadow:0 8px 28px #0003}
+.f-logo{letter-spacing:.01em}.f-logo-box{box-shadow:0 5px 18px #e9b84b30}
+.f-nav2 a{padding:7px 2px;transition:color .18s}
+.f-search input{background:rgba(18,23,34,.94);border-color:#303b4d}
+.f-section{margin-top:42px}
+.f-section-head{margin-bottom:17px}
+.f-section-head h2,.h2{border-inline-start-color:var(--gold);letter-spacing:-.02em}
+.f-row,.f-feat{scrollbar-width:thin;scrollbar-color:#596276 transparent;scroll-behavior:smooth}
+.f-card{min-width:0}
+.f-tile{border-color:#30394a;box-shadow:0 10px 26px #0006;transition:transform .22s,border-color .22s,box-shadow .22s}
+.f-card:hover .f-tile{border-color:var(--gold);box-shadow:0 15px 34px #0008,0 0 0 1px #e9b84b25}
+.f-tile img{transition:transform .35s}.f-card:hover .f-tile img{transform:scale(1.045)}
+.f-card-name{transition:color .18s}
+.btn{border-color:#3a4659;background:linear-gradient(180deg,#1a2230,#121722);transition:transform .18s,border-color .18s,background .18s}
+.btn:hover{transform:translateY(-1px);border-color:var(--gold);background:#202a39}
+.btn.primary{background:linear-gradient(135deg,#ffe09a,#dca12b);box-shadow:0 8px 22px #dca12b25}
+.f-detail{background:linear-gradient(145deg,#1b2534,#111722 72%);border-color:#354154;box-shadow:0 18px 48px #0005}
+.f-badge{background:#090d15e8;border-color:#e9b84b75}
+.lcard{background:linear-gradient(145deg,#202b3b,#121722);border-color:#303b4d}
+.lcard:hover{border-color:var(--gold);box-shadow:0 12px 28px #0005}
+.note{background:#111722;border-color:#2b3546}
+.f-attr{opacity:.88}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:700px){.wrap{padding-inline:14px}.f-top{gap:10px;padding:10px 0}.f-logo{font-size:21px}.f-nav2{order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding:2px 0}.f-search{flex-basis:100%;order:4}.f-section{margin-top:32px}.f-section-head h2{font-size:20px}.f-row{gap:11px}.f-card{flex-basis:132px}.f-feat-card{flex-basis:166px}.f-detail{gap:17px}.f-tile-big{width:148px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
